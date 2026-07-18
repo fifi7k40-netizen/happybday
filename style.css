@@ -1,0 +1,1602 @@
+/* =====================================
+GENERAL
+===================================== */
+
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+:root {
+
+--red: #871313;
+--dark-red: #571010;
+
+--cream: #f8eee5;
+--soft-cream: #fffaf5;
+
+--blue: #5277b5;
+--light-blue: #dce8f6;
+
+--dark: #301717;
+
+}
+
+html,
+body {
+
+width: 100%;
+min-height: 100%;
+
+}
+
+body {
+
+background: var(--red);
+
+color: var(--dark);
+
+font-family: 'Quicksand', sans-serif;
+
+overflow-x: hidden;
+
+}
+
+button {
+
+font-family: inherit;
+
+cursor: pointer;
+
+}
+
+.page {
+
+display: none;
+
+min-height: 100vh;
+
+width: 100%;
+
+animation: pageFade 0.7s ease;
+
+}
+
+.page.active {
+
+display: flex;
+
+}
+
+@keyframes pageFade {
+
+from {
+
+opacity: 0;
+
+transform: translateY(15px);
+
+}
+
+to {
+
+opacity: 1;
+
+transform: translateY(0);
+
+}
+
+}
+
+.hidden {
+
+display: none !important;
+
+}
+
+.eyebrow {
+
+text-transform: lowercase;
+
+letter-spacing: 2px;
+
+font-size: 13px;
+
+color: var(--red);
+
+margin-bottom: 15px;
+
+}
+
+h1,
+h2 {
+
+font-family: 'DM Serif Display', serif;
+
+font-weight: 400;
+
+}
+
+
+/* =====================================
+BUTTON
+===================================== */
+
+.main-button {
+
+border: none;
+
+background: var(--red);
+
+color: white;
+
+padding: 14px 30px;
+
+border-radius: 30px;
+
+font-size: 15px;
+
+transition: 0.25s ease;
+
+box-shadow: 0 8px 20px rgba(135, 19, 19, 0.25);
+
+}
+
+.main-button:hover {
+
+background: var(--dark-red);
+
+transform: translateY(-3px);
+
+}
+
+
+/* =====================================
+PASSCODE
+===================================== */
+
+.passcode-page {
+
+background: var(--red);
+
+align-items: center;
+
+justify-content: center;
+
+padding: 25px;
+
+}
+
+.passcode-card {
+
+width: min(920px, 100%);
+
+min-height: 570px;
+
+background: var(--cream);
+
+border-radius: 30px;
+
+padding: 30px;
+
+display: flex;
+
+align-items: center;
+
+gap: 45px;
+
+box-shadow: 0 25px 70px rgba(0, 0, 0, 0.3);
+
+}
+
+.passcode-photo {
+
+width: 45%;
+
+height: 500px;
+
+overflow: hidden;
+
+border-radius: 22px;
+
+}
+
+.passcode-photo img {
+
+width: 100%;
+
+height: 100%;
+
+object-fit: cover;
+
+filter: grayscale(100%);
+
+transition: 1.8s ease;
+
+}
+
+.passcode-photo.unlocked img {
+
+filter: grayscale(0%);
+
+transform: scale(1.05);
+
+}
+
+.passcode-side {
+
+flex: 1;
+
+text-align: center;
+
+}
+
+.passcode-side h1 {
+
+font-size: clamp(32px, 5vw, 52px);
+
+margin-bottom: 12px;
+
+}
+
+.hint {
+
+color: #765858;
+
+margin-bottom: 25px;
+
+}
+
+.passcode-display {
+
+display: flex;
+
+justify-content: center;
+
+gap: 12px;
+
+margin-bottom: 25px;
+
+}
+
+.digit {
+
+width: 43px;
+
+height: 50px;
+
+border-bottom: 3px solid var(--red);
+
+font-size: 28px;
+
+color: var(--red);
+
+display: flex;
+
+justify-content: center;
+
+align-items: center;
+
+}
+
+.number-pad {
+
+width: 240px;
+
+margin: auto;
+
+display: grid;
+
+grid-template-columns: repeat(3, 1fr);
+
+gap: 10px;
+
+}
+
+.number-pad button {
+
+width: 70px;
+
+height: 53px;
+
+border: none;
+
+border-radius: 14px;
+
+background: var(--soft-cream);
+
+color: var(--dark-red);
+
+font-size: 18px;
+
+transition: 0.2s ease;
+
+}
+
+.number-pad button:hover {
+
+transform: translateY(-3px);
+
+background: #ead8ca;
+
+}
+
+.number-pad #clearButton,
+.number-pad #enterButton {
+
+background: var(--red);
+
+color: white;
+
+}
+
+#passcodeMessage {
+
+height: 25px;
+
+margin-top: 14px;
+
+color: var(--red);
+
+}
+
+
+/* =====================================
+GIFT PAGE
+===================================== */
+
+.gift-page {
+
+background: var(--red);
+
+flex-direction: column;
+
+align-items: center;
+
+justify-content: center;
+
+padding: 40px 20px;
+
+color: white;
+
+}
+
+.page-heading {
+
+text-align: center;
+
+margin-bottom: 35px;
+
+}
+
+.page-heading .eyebrow {
+
+color: #f5d8c8;
+
+}
+
+.page-heading h1 {
+
+font-size: clamp(42px, 7vw, 70px);
+
+margin-bottom: 10px;
+
+}
+
+.gift-instruction {
+
+color: #f6ded5;
+
+}
+
+.gift-counter {
+
+margin-top: 16px;
+
+font-weight: 600;
+
+}
+
+.gift-grid {
+
+width: min(950px, 100%);
+
+display: grid;
+
+grid-template-columns: repeat(4, 1fr);
+
+gap: 18px;
+
+}
+
+.gift-card {
+
+min-height: 285px;
+
+border: 3px solid #f5d8c8;
+
+border-radius: 22px;
+
+background: var(--cream);
+
+color: var(--dark);
+
+padding: 25px 15px;
+
+display: flex;
+
+flex-direction: column;
+
+justify-content: center;
+
+align-items: center;
+
+transition: 0.3s ease;
+
+}
+
+.gift-card:hover {
+
+transform: translateY(-10px);
+
+box-shadow: 0 20px 35px rgba(0, 0, 0, 0.25);
+
+}
+
+.gift-card.selected {
+
+border-color: white;
+
+background: #f1d3c4;
+
+transform: translateY(-8px);
+
+}
+
+.gift-card.disabled {
+
+opacity: 0.35;
+
+pointer-events: none;
+
+}
+
+.gift-icon {
+
+font-size: 60px;
+
+margin-bottom: 18px;
+
+}
+
+.gift-card h2 {
+
+font-size: 25px;
+
+margin-bottom: 8px;
+
+}
+
+.gift-card p {
+
+font-size: 13px;
+
+line-height: 1.5;
+
+margin-bottom: 18px;
+
+}
+
+.gift-card-label {
+
+color: var(--red);
+
+font-size: 12px;
+
+font-weight: 700;
+
+}
+
+#continueFromGifts {
+
+margin-top: 30px;
+
+}
+
+
+/* =====================================
+GIFT REVEALS
+===================================== */
+
+.gift-reveal-page {
+
+background: var(--red);
+
+justify-content: center;
+
+align-items: center;
+
+padding: 25px;
+
+}
+
+.music-card,
+.cake-gift-card,
+.video-card,
+.freaky-card {
+
+width: min(850px, 100%);
+
+background: var(--cream);
+
+border-radius: 28px;
+
+padding: 45px;
+
+text-align: center;
+
+box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+
+}
+
+.music-video {
+
+width: min(500px, 100%);
+
+height: 230px;
+
+margin: auto;
+
+border-radius: 18px;
+
+background: linear-gradient(135deg, #dce8f6, #f8eee5);
+
+display: flex;
+
+flex-direction: column;
+
+justify-content: center;
+
+align-items: center;
+
+}
+
+.music-note-large {
+
+font-size: 100px;
+
+color: var(--blue);
+
+}
+
+.music-card h1 {
+
+margin-top: 25px;
+
+font-size: 42px;
+
+}
+
+.song-artist {
+
+margin: 5px 0 20px;
+
+color: #765858;
+
+}
+
+audio {
+
+width: min(500px, 100%);
+
+}
+
+.back-to-gifts {
+
+margin-top: 30px;
+
+border: none;
+
+padding: 12px 25px;
+
+border-radius: 25px;
+
+background: var(--red);
+
+color: white;
+
+}
+
+.cake-emoji {
+
+font-size: 110px;
+
+margin-bottom: 20px;
+
+}
+
+.cake-gift-card h1 {
+
+font-size: 42px;
+
+margin-bottom: 15px;
+
+}
+
+.cake-gift-card p {
+
+margin-bottom: 20px;
+
+}
+
+.video-card h1 {
+
+font-size: 40px;
+
+margin-bottom: 10px;
+
+}
+
+.video-card p {
+
+margin-bottom: 20px;
+
+}
+
+.video-card video {
+
+width: min(650px, 100%);
+
+max-height: 500px;
+
+border-radius: 15px;
+
+}
+
+.freaky-card {
+
+background: #ffe9ed;
+
+}
+
+.kissy-emoji {
+
+font-size: 90px;
+
+margin-bottom: 20px;
+
+}
+
+.freaky-card h1 {
+
+font-size: 40px;
+
+margin-bottom: 25px;
+
+}
+
+.freaky-message {
+
+font-size: 22px;
+
+line-height: 1.8;
+
+}
+
+.freaky-message strong {
+
+color: var(--red);
+
+}
+
+.small-freaky-text {
+
+margin-top: 25px;
+
+}
+
+
+/* =====================================
+QUIZ
+===================================== */
+
+.quiz-page {
+
+background: var(--red);
+
+align-items: center;
+
+justify-content: center;
+
+padding: 25px;
+
+}
+
+.quiz-card {
+
+width: min(800px, 100%);
+
+background: var(--cream);
+
+border-radius: 28px;
+
+padding: 40px;
+
+box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+
+}
+
+.quiz-top {
+
+display: flex;
+
+justify-content: space-between;
+
+align-items: center;
+
+border-bottom: 1px solid #decfc7;
+
+padding-bottom: 20px;
+
+}
+
+.quiz-progress {
+
+color: var(--red);
+
+font-weight: 700;
+
+}
+
+.question-area {
+
+padding: 50px 0;
+
+}
+
+.question-area h1 {
+
+font-size: clamp(30px, 5vw, 48px);
+
+margin-bottom: 35px;
+
+text-align: center;
+
+}
+
+.answer-option {
+
+width: 100%;
+
+border: 2px solid #dfcfc5;
+
+background: var(--soft-cream);
+
+border-radius: 15px;
+
+padding: 17px;
+
+margin-bottom: 13px;
+
+font-size: 16px;
+
+color: var(--dark);
+
+transition: 0.2s ease;
+
+}
+
+.answer-option:hover {
+
+border-color: var(--red);
+
+transform: translateX(5px);
+
+}
+
+.answer-option.selected {
+
+background: var(--red);
+
+color: white;
+
+border-color: var(--red);
+
+}
+
+.quiz-navigation {
+
+text-align: right;
+
+}
+
+
+/* =====================================
+RESULT
+===================================== */
+
+.result-page {
+
+background: var(--red);
+
+justify-content: center;
+
+align-items: center;
+
+padding: 25px;
+
+}
+
+.result-card {
+
+width: min(600px, 100%);
+
+background: var(--cream);
+
+border-radius: 30px;
+
+padding: 55px 30px;
+
+text-align: center;
+
+}
+
+.result-emoji {
+
+font-size: 70px;
+
+margin-bottom: 20px;
+
+}
+
+.result-card h1 {
+
+font-size: 48px;
+
+}
+
+.final-score {
+
+color: var(--red);
+
+font-size: 90px;
+
+font-weight: 700;
+
+margin: 15px 0;
+
+}
+
+#scoreMessage {
+
+margin-bottom: 30px;
+
+}
+
+
+/* =====================================
+ANIMATED MESSAGES
+===================================== */
+
+.messages-page {
+
+background: var(--cream);
+
+justify-content: center;
+
+align-items: center;
+
+text-align: center;
+
+padding: 25px;
+
+}
+
+.message-container {
+
+width: min(800px, 100%);
+
+}
+
+#animatedMessage {
+
+min-height: 180px;
+
+display: flex;
+
+align-items: center;
+
+justify-content: center;
+
+font-family: 'DM Serif Display', serif;
+
+font-size: clamp(38px, 7vw, 70px);
+
+color: var(--red);
+
+animation: messagePop 0.7s ease;
+
+}
+
+@keyframes messagePop {
+
+from {
+
+opacity: 0;
+
+transform: scale(0.7);
+
+}
+
+to {
+
+opacity: 1;
+
+transform: scale(1);
+
+}
+
+}
+
+
+/* =====================================
+LETTER
+===================================== */
+
+.letter-page {
+
+background: var(--light-blue);
+
+justify-content: center;
+
+padding: 60px 20px;
+
+}
+
+.letter-background {
+
+width: min(1000px, 100%);
+
+position: relative;
+
+}
+
+.letter-photo-section {
+
+min-height: 580px;
+
+background-color: #f8eee5;
+
+background-image:
+
+linear-gradient(45deg, #dce8f6 25%, transparent 25%),
+
+linear-gradient(-45deg, #dce8f6 25%, transparent 25%),
+
+linear-gradient(45deg, transparent 75%, #dce8f6 75%),
+
+linear-gradient(-45deg, transparent 75%, #dce8f6 75%);
+
+background-size: 80px 80px;
+
+background-position: 0 0, 0 40px, 40px -40px, -40px 0;
+
+border-radius: 25px;
+
+padding: 50px;
+
+position: relative;
+
+overflow: hidden;
+
+}
+
+.birthday-title {
+
+position: absolute;
+
+top: 55px;
+
+right: 80px;
+
+text-align: center;
+
+background: var(--cream);
+
+padding: 18px 30px;
+
+transform: rotate(3deg);
+
+}
+
+.birthday-title p {
+
+font-size: 20px;
+
+}
+
+.birthday-title h1 {
+
+color: var(--red);
+
+font-size: 38px;
+
+}
+
+.photo-frame {
+
+width: 430px;
+
+height: 460px;
+
+margin: 45px auto 0;
+
+background: var(--blue);
+
+padding: 18px;
+
+transform: rotate(-3deg);
+
+box-shadow: 10px 10px 0 #f8eee5;
+
+}
+
+.photo-frame img {
+
+width: 100%;
+
+height: 100%;
+
+object-fit: cover;
+
+}
+
+.decor {
+
+position: absolute;
+
+font-size: 60px;
+
+}
+
+.balloon-one {
+
+top: 100px;
+
+left: 70px;
+
+}
+
+.balloon-two {
+
+bottom: 70px;
+
+right: 70px;
+
+}
+
+.cake-decor {
+
+bottom: 80px;
+
+left: 100px;
+
+}
+
+.gift-decor {
+
+top: 70px;
+
+left: 250px;
+
+}
+
+.letter-paper {
+
+width: min(750px, 90%);
+
+margin: -40px auto 0;
+
+position: relative;
+
+z-index: 2;
+
+background: #fffaf5;
+
+border: 12px solid var(--blue);
+
+border-radius: 18px;
+
+padding: 45px;
+
+text-align: center;
+
+box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+
+}
+
+.letter-paper h1 {
+
+color: var(--red);
+
+font-size: 40px;
+
+margin-bottom: 25px;
+
+}
+
+.letter-paper p {
+
+line-height: 1.8;
+
+margin-bottom: 15px;
+
+}
+
+.letter-ending {
+
+font-size: 22px;
+
+color: var(--red);
+
+}
+
+.signature {
+
+font-family: 'Pacifico', cursive;
+
+color: var(--red);
+
+}
+
+.letter-background > .main-button {
+
+display: block;
+
+margin: 35px auto 0;
+
+}
+
+
+/* =====================================
+BIRTHDAY CAKE
+===================================== */
+
+.birthday-cake-page {
+
+background: var(--red);
+
+justify-content: center;
+
+align-items: center;
+
+text-align: center;
+
+color: white;
+
+padding: 25px;
+
+}
+
+.cake-scene h1 {
+
+font-size: 60px;
+
+margin-bottom: 70px;
+
+}
+
+.cake-scene .eyebrow {
+
+color: #f5d8c8;
+
+}
+
+.birthday-cake {
+
+position: relative;
+
+width: 340px;
+
+margin: auto;
+
+}
+
+.number-candles {
+
+position: absolute;
+
+bottom: 220px;
+
+left: 50%;
+
+transform: translateX(-50%);
+
+display: flex;
+
+gap: 20px;
+
+z-index: 4;
+
+}
+
+.candle {
+
+position: relative;
+
+display: flex;
+
+flex-direction: column;
+
+align-items: center;
+
+}
+
+.candle-body {
+
+font-family: 'DM Serif Display', serif;
+
+font-size: 120px;
+
+color: #f5d8c8;
+
+line-height: 1;
+
+text-shadow: 5px 5px 0 #5b1010;
+
+}
+
+.flame {
+
+width: 18px;
+
+height: 30px;
+
+background: #ffd15c;
+
+border-radius: 50% 50% 50% 0;
+
+transform: rotate(-45deg);
+
+animation: flicker 0.6s infinite alternate;
+
+margin-bottom: 5px;
+
+}
+
+@keyframes flicker {
+
+from {
+
+transform: rotate(-45deg) scale(1);
+
+}
+
+to {
+
+transform: rotate(-45deg) scale(1.15);
+
+}
+
+}
+
+.birthday-cake {
+
+height: 250px;
+
+}
+
+.cake-top {
+
+position: absolute;
+
+bottom: 145px;
+
+left: 20px;
+
+width: 300px;
+
+height: 65px;
+
+border-radius: 50%;
+
+background: #f8eee5;
+
+border: 8px solid #e6cfc2;
+
+z-index: 3;
+
+}
+
+.frosting {
+
+width: 100%;
+
+height: 25px;
+
+background: #f5d8c8;
+
+border-radius: 50%;
+
+}
+
+.cake-body {
+
+position: absolute;
+
+bottom: 30px;
+
+left: 20px;
+
+width: 300px;
+
+height: 140px;
+
+background: #e6cfc2;
+
+border-radius: 15px 15px 25px 25px;
+
+}
+
+.cake-body::after {
+
+content: "♡ ♡ ♡ ♡ ♡";
+
+position: absolute;
+
+top: 45px;
+
+width: 100%;
+
+font-size: 25px;
+
+color: var(--red);
+
+}
+
+.cake-plate {
+
+position: absolute;
+
+bottom: 15px;
+
+left: 0;
+
+width: 340px;
+
+height: 30px;
+
+background: #f8eee5;
+
+border-radius: 50%;
+
+}
+
+.tap-instruction {
+
+margin-top: 30px;
+
+color: #f5d8c8;
+
+}
+
+.birthday-cake-page.blown-out .flame {
+
+display: none;
+
+}
+
+.final-birthday-message {
+
+font-family: 'DM Serif Display', serif;
+
+font-size: clamp(38px, 7vw, 75px);
+
+color: #f8eee5;
+
+margin-top: 40px;
+
+animation: messagePop 1s ease;
+
+}
+
+
+/* =====================================
+CONFETTI
+===================================== */
+
+.confetti {
+
+position: fixed;
+
+width: 10px;
+
+height: 18px;
+
+top: -20px;
+
+animation: fall 3s linear forwards;
+
+z-index: 10;
+
+}
+
+@keyframes fall {
+
+to {
+
+transform: translateY(110vh) rotate(720deg);
+
+}
+
+}
+
+
+/* =====================================
+MOBILE
+===================================== */
+
+@media (max-width: 800px) {
+
+.passcode-card {
+
+flex-direction: column;
+
+padding: 20px;
+
+}
+
+.passcode-photo {
+
+width: 100%;
+
+height: 280px;
+
+}
+
+.gift-grid {
+
+grid-template-columns: repeat(2, 1fr);
+
+}
+
+.gift-card {
+
+min-height: 230px;
+
+}
+
+.gift-icon {
+
+font-size: 45px;
+
+}
+
+.letter-photo-section {
+
+padding: 30px 20px;
+
+min-height: 520px;
+
+}
+
+.birthday-title {
+
+top: 25px;
+
+right: 25px;
+
+}
+
+.photo-frame {
+
+width: 80%;
+
+height: 390px;
+
+}
+
+}
+
+@media (max-width: 550px) {
+
+.gift-grid {
+
+grid-template-columns: 1fr 1fr;
+
+gap: 10px;
+
+}
+
+.gift-card {
+
+min-height: 210px;
+
+padding: 15px 8px;
+
+}
+
+.gift-card h2 {
+
+font-size: 20px;
+
+}
+
+.gift-card p {
+
+font-size: 11px;
+
+}
+
+.gift-icon {
+
+font-size: 38px;
+
+}
+
+.quiz-card {
+
+padding: 25px 18px;
+
+}
+
+.question-area {
+
+padding: 35px 0;
+
+}
+
+.letter-paper {
+
+padding: 28px 20px;
+
+}
+
+.letter-paper h1 {
+
+font-size: 32px;
+
+}
+
+.birthday-title {
+
+padding: 10px 15px;
+
+}
+
+.birthday-title p {
+
+font-size: 14px;
+
+}
+
+.birthday-title h1 {
+
+font-size: 25px;
+
+}
+
+.photo-frame {
+
+width: 90%;
+
+height: 350px;
+
+}
+
+.cake-scene h1 {
+
+font-size: 42px;
+
+margin-bottom: 50px;
+
+}
+
+.birthday-cake {
+
+transform: scale(0.8);
+
+}
+
+}

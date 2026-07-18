@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Sthandwa Sami ❤️</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Quicksand:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div id="app">
+
+<!-- =========================
+PASSCODE PAGE
+========================== -->
+
+<section id="passcodePage" class="page active passcode-page">
+
+<div class="passcode-card">
+
+<div class="passcode-photo">
+<img src="baby.jpeg" alt="A Special Picture">
+</div>
+
+<div class="passcode-side">
+
+<p class="eyebrow">a little something for you...</p>
+
+<h1>Enter the secret passcode</h1>
+
+<p class="hint">
+Hint: a number we both share ♡
+</p>
+
+<div class="passcode-display">
+<span class="digit"></span>
+<span class="digit"></span>
+<span class="digit"></span>
+<span class="digit"></span>
+</div>
+
+<div class="number-pad">
+
+<button class="number-button" data-number="1">1</button>
+<button class="number-button" data-number="2">2</button>
+<button class="number-button" data-number="3">3</button>
+
+<button class="number-button" data-number="4">4</button>
+<button class="number-button" data-number="5">5</button>
+<button class="number-button" data-number="6">6</button>
+
+<button class="number-button" data-number="7">7</button>
+<button class="number-button" data-number="8">8</button>
+<button class="number-button" data-number="9">9</button>
+
+<button id="clearButton">⌫</button>
+<button class="number-button" data-number="0">0</button>
+<button id="enterButton">♡</button>
+
+</div>
+
+<p id="passcodeMessage"></p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+GIFT PAGE
+========================== -->
+
+<section id="giftPage" class="page gift-page">
+
+<div class="page-heading">
+
+<p class="eyebrow">your birthday presents ♡</p>
+
+<h1>Choose your gifts</h1>
+
+<p class="gift-instruction">
+You only get to pick <strong>3 gifts.</strong>
+Choose wisely, birthday boy.
+</p>
+
+<div class="gift-counter">
+Gifts chosen: <span id="giftCount">0</span>/3
+</div>
+
+</div>
+
+
+<div class="gift-grid">
+
+<!-- MUSIC -->
+
+<button class="gift-card" data-gift="music">
+
+<div class="gift-icon">🎵</div>
+
+<h2>Music</h2>
+
+<p>Something we used to listen to together ♡</p>
+
+<span class="gift-card-label">
+click to reveal gift
+</span>
+
+</button>
+
+
+<!-- CAKE -->
+
+<button class="gift-card" data-gift="cake">
+
+<div class="gift-icon">🎂</div>
+
+<h2>Birthday Cake</h2>
+
+<p>Because it's your birthday, obviously.</p>
+
+<span class="gift-card-label">
+click to reveal gift
+</span>
+
+</button>
+
+
+<!-- BALLOONS -->
+
+<button class="gift-card" data-gift="balloons">
+
+<div class="gift-icon">🎈</div>
+
+<h2>21st Balloons</h2>
+
+<p>A little something you might like to see...</p>
+
+<span class="gift-card-label">
+click to reveal gift
+</span>
+
+</button>
+
+
+<!-- KISSY -->
+
+<button class="gift-card" data-gift="kissy">
+
+<div class="gift-icon">😘</div>
+
+<h2>For the Freaky One</h2>
+
+<p>Maybe you should pick this one.</p>
+
+<span class="gift-card-label">
+click to reveal gift
+</span>
+
+</button>
+
+</div>
+
+
+<button id="continueFromGifts" class="main-button hidden">
+Continue ♡
+</button>
+
+</section>
+
+
+<!-- =========================
+MUSIC GIFT
+========================== -->
+
+<section id="musicGift" class="page gift-reveal-page">
+
+<div class="music-card">
+
+<div class="music-player">
+
+<div class="music-video">
+
+<div class="music-note-large">♫</div>
+
+<p>The song you made me fall in love with ♡</p>
+
+</div>
+
+<h1>On Your Own</h1>
+
+<p class="song-artist">
+Jorja Smith
+</p>
+
+<audio id="birthdayMusic" controls>
+
+<source src="song.mpeg" type="audio/mpeg">
+
+  Your browswer does not support the audio element
+  
+</audio>
+
+</div>
+
+<button class="back-to-gifts">Back to gifts</button>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+CAKE GIFT
+========================== -->
+
+<section id="cakeGift" class="page gift-reveal-page">
+
+<div class="cake-gift-card">
+
+<div id="confettiContainer"></div>
+
+<div class="cake-emoji">🎂</div>
+
+<h1>Happy Birthday, Sthandwa Sami! ❤️</h1>
+
+<p>
+I hope this year gives you everything your heart deserves.
+</p>
+
+<button class="back-to-gifts">
+Back to gifts
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+VIDEO GIFT
+========================== -->
+
+<section id="balloonGift" class="page gift-reveal-page">
+
+<div class="video-card">
+
+<h1>Happy 21st, birthday boy 🎈</h1>
+
+<p>
+Here's a video of you complaining while drunk.
+</p>
+
+<video controls>
+
+<source src="drunk-video.mp4" type="video/mp4">
+
+Your browser does not support video.
+
+</video>
+
+<button class="back-to-gifts">
+Back to gifts
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+KISSY GIFT
+========================== -->
+
+<section id="kissyGift" class="page gift-reveal-page">
+
+<div class="freaky-card">
+
+<div class="kissy-emoji">
+😘
+</div>
+
+<h1>Congratulations, birthday boy.</h1>
+
+<p class="freaky-message">
+
+You have officially earned at least
+
+<strong>1½ hours of sexual pleasure</strong>
+
+and
+
+<strong>blowjobs</strong>
+
+for a maximum of
+
+<strong>4 times a week.</strong>
+
+</p>
+
+<p class="small-freaky-text">
+Happy birthday. You're welcome. ♡
+</p>
+
+<button class="back-to-gifts">
+Back to gifts
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+QUIZ
+========================== -->
+
+<section id="quizPage" class="page quiz-page">
+
+<div class="quiz-card">
+
+<div class="quiz-top">
+
+<p class="eyebrow">
+how well do you know us?
+</p>
+
+<div class="quiz-progress">
+
+Question
+<span id="questionNumber">1</span>
+/ 11
+
+</div>
+
+</div>
+
+
+<div class="question-area">
+
+<h1 id="questionText"></h1>
+
+<div id="answersContainer"></div>
+
+</div>
+
+
+<div class="quiz-navigation">
+
+<button id="nextQuestion" class="main-button">
+Next ♡
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+QUIZ RESULT
+========================== -->
+
+<section id="resultPage" class="page result-page">
+
+<div class="result-card">
+
+<div class="result-emoji">
+💌
+</div>
+
+<p class="eyebrow">
+quiz complete
+</p>
+
+<h1>Your score is...</h1>
+
+<div id="finalScore" class="final-score">
+0/11
+</div>
+
+<p id="scoreMessage"></p>
+
+<button id="continueFromResult" class="main-button">
+Continue ♡
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+ANIMATED MESSAGES
+========================== -->
+
+<section id="messagesPage" class="page messages-page">
+
+<div class="message-container">
+
+<p class="eyebrow">
+just a few things I want you to know...
+</p>
+
+<div id="animatedMessage">
+You are wonderful ♡
+</div>
+
+<button id="continueFromMessages" class="main-button hidden">
+Continue ♡
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+LETTER PAGE
+========================== -->
+
+<section id="letterPage" class="page letter-page">
+
+<div class="letter-background">
+
+<div class="letter-photo-section">
+
+<div class="decor balloon-one">🎈</div>
+<div class="decor balloon-two">🎈</div>
+<div class="decor cake-decor">🎂</div>
+<div class="decor gift-decor">🎁</div>
+
+<div class="birthday-title">
+
+<p>happy birthday!</p>
+
+<h1>my baby ♡</h1>
+
+</div>
+
+<div class="photo-frame">
+
+<img src="birthday-photo.jpeg" alt="Birthday boy">
+
+</div>
+
+</div>
+
+
+<div class="letter-paper">
+
+<h1>Happy birthday, baby!</h1>
+
+<p>
+I hope your day is filled with love, laughter,
+and all your favourite little things.
+</p>
+
+<p>
+You deserve every bit of happiness coming your way
+and more. Today is all about celebrating you and
+how special you are.
+</p>
+
+<p>
+May this year bring you sweet memories, big smiles,
+and dreams that keep coming true.
+</p>
+
+<p>
+Enjoy your day to the fullest!
+</p>
+
+<p class="letter-ending">
+I love you! ♡
+</p>
+
+<p class="signature">
+From, the love of your life
+</p>
+
+</div>
+
+<button id="continueFromLetter" class="main-button">
+Continue ♡
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+CAKE PAGE
+========================== -->
+
+<section id="birthdayCakePage" class="page birthday-cake-page">
+
+<div class="cake-scene">
+
+<p class="eyebrow">
+make a wish, birthday boy ♡
+</p>
+
+<h1>Make a wish...</h1>
+
+<div class="birthday-cake">
+
+<div class="number-candles">
+
+<div class="candle candle-two">
+
+<div class="flame"></div>
+
+<div class="candle-body">
+2
+</div>
+
+</div>
+
+
+<div class="candle candle-one">
+
+<div class="flame"></div>
+
+<div class="candle-body">
+1
+</div>
+
+</div>
+
+</div>
+
+
+<div class="cake-top">
+
+<div class="frosting"></div>
+
+</div>
+
+<div class="cake-body"></div>
+
+<div class="cake-plate"></div>
+
+</div>
+
+
+<p class="tap-instruction">
+Tap the screen to blow out the candles ♡
+</p>
+
+<div id="birthdayFinalMessage" class="hidden final-birthday-message">
+
+Happy Birthday Sthandwa Sami ❤️
+
+</div>
+
+<button id="restartButton" class="main-button hidden">
+Start again ♡
+</button>
+
+</div>
+
+</section>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
